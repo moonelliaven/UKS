@@ -4,20 +4,23 @@ namespace App\Http\Controllers;
 
 use App\Models\Siswa;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 
 class SiswaController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Menampilkan seluruh data siswa.
      */
     public function index()
     {
         $siswas = Siswa::all();
+
         return view('admin.siswa.index', compact('siswas'));
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Menampilkan form tambah siswa.
      */
     public function create()
     {
@@ -25,24 +28,30 @@ class SiswaController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Menyimpan data siswa baru.
      */
     public function store(Request $request)
     {
-        $request->validate([
-            'nama' => 'required',
-            'kelas' => 'required',
-            'alamat' => 'required',
+        $data = $request->validate([
+            'nisn' => 'required|string|unique:siswas,nisn',
+            'password' => 'required|string|min:8',
+            'nama' => 'required|string|max:255',
+            'kelas' => 'required|string|max:255',
+            'jurusan' => 'required|string|max:255',
+            'jenis_kelamin' => 'required|in:laki-laki,perempuan',
+            'no_hp' => 'nullable|string|max:20',
         ]);
 
-        Siswa::create($request->all());
+        $data['password'] = Hash::make($data['password']);
+
+        Siswa::create($data);
 
         return redirect()->route('admin.siswa.index')
             ->with('success', 'Siswa berhasil ditambahkan.');
     }
 
     /**
-     * Display the specified resource.
+     * Menampilkan detail siswa.
      */
     public function show(Siswa $siswa)
     {
@@ -50,39 +59,53 @@ class SiswaController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Menampilkan form edit siswa.
      */
-    public function edit($id) {
-        $siswa = Siswa::findOrFail($id); 
+    public function edit(Siswa $siswa)
+    {
         return view('admin.siswa.edit', compact('siswa'));
     }
 
     /**
-     * Update the specified resource in storage.
+     * Memperbarui data siswa.
      */
     public function update(Request $request, Siswa $siswa)
     {
-        $request->validate([
-            'nama' => 'required',
-            'kelas' => 'required',
-            'alamat' => 'required',
+        $data = $request->validate([
+            'nisn' => [
+                'required',
+                'string',
+                Rule::unique('siswas', 'nisn')->ignore($siswa->id),
+            ],
+            'password' => 'nullable|string|min:8',
+            'nama' => 'required|string|max:255',
+            'kelas' => 'required|string|max:255',
+            'jurusan' => 'required|string|max:255',
+            'jenis_kelamin' => 'required|in:laki-laki,perempuan',
+            'no_hp' => 'nullable|string|max:20',
         ]);
 
-        // $siswa->update($request->all());
-        Siswa::where('id', $siswa->id)->update($request->except(['_token', '_method']));;
+        // Password hanya diganti jika diisi.
+        if (!empty($data['password'])) {
+            $data['password'] = Hash::make($data['password']);
+        } else {
+            unset($data['password']);
+        }
+
+        $siswa->update($data);
 
         return redirect()->route('admin.siswa.index')
-            ->with('success', 'Siswa berhasil diperbarui.');
+            ->with('success', 'Data siswa berhasil diperbarui.');
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Menghapus data siswa.
      */
     public function destroy(Siswa $siswa)
     {
         $siswa->delete();
 
-        return redirect()->route('siswa.index')
+        return redirect()->route('admin.siswa.index')
             ->with('success', 'Siswa berhasil dihapus.');
     }
 }

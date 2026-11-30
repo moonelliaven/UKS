@@ -123,3 +123,53 @@ tbody:empty::after {
 .action i:hover {
     color: var(--primary-blue);
 }
+
+.export {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: white;
+    padding: 9px 20px;
+    border: 1px solid rgb(181, 181, 181);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: inherit;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.export i {
+    margin-right: 10px;
+}
+
+.export:hover {
+    background-color: var(--hover-color);
+}
+
+/* PDF */
+.export-pdf {
+    background-color: #e73030;
+    color: white;
+    border-color: #e73030;
+}
+
+.export-pdf:hover {
+    background-color: #c92525;
+}
+
+/* Excel */
+.export-excel {
+    background-color: #198754;
+    color: white;
+    border-color: #198754;
+}
+
+.export-excel:hover {
+    background-color: #146c43;
+}

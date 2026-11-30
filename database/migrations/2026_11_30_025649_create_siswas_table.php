@@ -13,11 +13,13 @@ return new class extends Migration
     {
         Schema::create('siswas', function (Blueprint $table) {
             $table->id();
+            $table->string('nisn')->unique();
+            $table->string('password');
             $table->string('nama');
             $table->string('kelas');
             $table->string('jurusan');
             $table->enum('jenis_kelamin', ['laki-laki', 'perempuan']);
-            $table->integer('no_hp')->nullable();
+            $table->string('no_hp')->nullable();
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent();
         });

@@ -23,7 +23,15 @@
         <div class="content">
             <div class="top">
                 <h3>Data Obat</h3>
-                <button class="primary-button">+ Tambah Obat</button>
+                <div class="button-sec">
+                    <a href="{{ route('admin.export.obat') }}" class="export">
+                        <i class="fa-solid fa-download"></i> PDF
+                    </a>
+
+                    <button onclick="window.location.href = '{{ route('admin.obat.create') }}'" class="primary-button">
+                        + Tambah obat
+                    </button>
+                </div>
             </div>
 
             <table>
@@ -45,8 +53,17 @@
                         <td>{{ $obat->satuan }}</td>
                         <td>{{ $obat->tanggal_kadaluarsa }}</td>
                         <td class="action">
-                            <a href="#"><i class="fa-regular fa-pen-to-square"></i></a>
-                            <a href="#"><i class="fa-solid fa-trash-can"></i></a>
+                            <a href="{{ route('admin.obat.edit', $obat->id) }}" class="edit">
+                                <i class="fa-regular fa-pen-to-square"></i>
+                            </a>
+
+                            <form action="{{ route('admin.obat.destroy', $obat->id) }}" method="POST" style="display: inline;">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" onclick="return confirm('Yakin ingin menghapus data ini?')" class="delete">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </form>
                         </td>
                     </tbody>
                 @endforeach

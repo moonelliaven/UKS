@@ -23,12 +23,20 @@
         <div class="content">
             <div class="top">
                 <h3>Data Siswa</h3>
-                <button onclick="window.location.href = '{{ route('admin.siswa.create') }}'" class="primary-button">+ Tambah Siswa</button>
+                <div class="button-sec">
+                    <a href="{{ route('admin.export.siswa') }}" class="export">
+                        <i class="fa-solid fa-download"></i> PDF
+                    </a>
+                    <button onclick="window.location.href = '{{ route('admin.siswa.create') }}'" class="primary-button">
+                        + Tambah Siswa
+                    </button>
+                </div>
             </div>
 
             <table>
                 <thead>
                     <th>No</th>
+                    <th>NISN</th>
                     <th>Nama</th>
                     <th>Kelas</th>
                     <th>Jurusan</th>
@@ -39,14 +47,25 @@
                 @foreach ($siswas as $siswa)
                     <tbody>
                         <td>{{ $loop->iteration }}</td>
+                        <td>{{ $siswa->nisn }}</td>
                         <td>{{ $siswa->nama }}</td>
                         <td>{{ $siswa->kelas }}</td>
                         <td>{{ $siswa->jurusan }}</td>
                         <td>{{ $siswa->jenis_kelamin }}</td>
                         <td>{{ $siswa->no_hp }}</td>
+                        <!-- action -->
                         <td class="action">
-                            <a href="#"><i class="fa-regular fa-pen-to-square"></i></a>
-                            <a href="#"><i class="fa-solid fa-trash-can"></i></a>
+                            <a href="{{ route('admin.siswa.edit', $siswa->id) }}" class="edit">
+                                <i class="fa-regular fa-pen-to-square"></i>
+                            </a>
+
+                            <form action="{{ route('admin.siswa.destroy', $siswa->id) }}" method="POST" style="display: inline;">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" onclick="return confirm('Yakin ingin menghapus data ini?')" class="delete">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </form>
                         </td>
                     </tbody>
                 @endforeach

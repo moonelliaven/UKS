@@ -37,11 +37,18 @@ class ObatController extends Controller
             'tanggal_kadaluarsa' => 'required|date',
         ]);
 
-        Obat::create($request->all());
+        Obat::create($request->only([
+            'nama_obat',
+            'kategori',
+            'jumlah_stok',
+            'satuan',
+            'tanggal_kadaluarsa'
+        ]));
 
         return redirect()->route('admin.obat.index')
             ->with('success', 'Obat berhasil ditambahkan.');
     }
+
     /**
      * Display the specified resource.
      */
@@ -64,7 +71,7 @@ class ObatController extends Controller
      */
     public function update(Request $request, Obat $obat)
     {
-        $request->validate([
+        $data = $request->validate([
             'nama_obat' => 'required|string|max:255',
             'kategori' => 'required|string|max:255',
             'jumlah_stok' => 'required|integer|min:0',
@@ -72,12 +79,12 @@ class ObatController extends Controller
             'tanggal_kadaluarsa' => 'required|date',
         ]);
 
-        $obat->update($request->all());
+        $obat->update($data);
 
         return redirect()->route('admin.obat.index')
-            ->with('success', 'Obat berhasil diperbarui.');
+            ->with('success', 'Data obat berhasil diperbarui.');
     }
-    
+
     /**
      * Remove the specified resource from storage.
      */
