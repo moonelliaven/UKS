@@ -32,6 +32,16 @@
 
             <h1>Tambah Data Kunjungan</h1>
 
+            @if ($errors->any())
+                <div style="background:#fee2e2;color:#991b1b;padding:12px 16px;border-radius:8px;margin-bottom:16px;">
+                    <ul style="margin:0;padding-left:18px;">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
             <form action="{{ route('admin.kunjungan.store') }}" method="POST">
                 @csrf
 

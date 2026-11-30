@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Obat extends Model
 {
@@ -13,4 +15,16 @@ class Obat extends Model
         'satuan',
         'tanggal_kadaluarsa',
     ];
+
+    public function detailKunjungans(): HasMany
+    {
+        return $this->hasMany(DetailKunjungan::class);
+    }
+
+    public function kunjungans(): BelongsToMany
+    {
+        return $this->belongsToMany(Kunjungan::class, 'detail_kunjungans')
+            ->withPivot('jumlah_obat')
+            ->withTimestamps();
+    }
 }
