@@ -42,9 +42,19 @@
                     value="{{ old('kategori', $obat->kategori) }}" required>
 
                 <label for="jumlah_stok">Jumlah Stok:</label>
-                <input type="number" name="jumlah_stok" id="jumlah_stok"
-                    value="{{ old('jumlah_stok', $obat->jumlah_stok) }}"
-                    min="0" required>
+
+                <div class="quantity-control">
+                    <button type="button" onclick="ubahStok(-1)">−</button>
+
+                    <input type="number"
+                        name="jumlah_stok"
+                        id="jumlah_stok"
+                        value="{{ old('jumlah_stok', $obat->jumlah_stok) }}"
+                        min="0"
+                        required>
+
+                    <button type="button" onclick="ubahStok(1)">+</button>
+                </div>
 
                 <label for="satuan">Satuan:</label>
                 <input type="text" name="satuan" id="satuan"
@@ -59,5 +69,13 @@
             </form>
         </div>
     </div>
+    <script>
+    function ubahStok(perubahan) {
+        const input = document.getElementById('jumlah_stok');
+        const stok = parseInt(input.value) || 0;
+
+        input.value = Math.max(0, stok + perubahan);
+    }
+</script>
 </body>
 </html>

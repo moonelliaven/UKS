@@ -265,3 +265,65 @@
         width: 34px;
     }
 }
+
+/* Quantity Counter */
+.quantity-control {
+    display: flex;
+    align-items: center;
+    height: 42px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+    flex-shrink: 0;
+    gap: 0;
+}
+
+.quantity-control button {
+    width: 36px;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: #f1f2f6;
+    color: #333;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.quantity-control button:hover {
+    background: #e1e4ed;
+}
+
+.quantity-control input {
+    width: 42px;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    text-align: center;
+    font-size: 14px;
+    appearance: textfield;
+    box-shadow: none;
+}
+
+.quantity-control input::-webkit-inner-spin-button,
+.quantity-control input::-webkit-outer-spin-button {
+    appearance: none;
+}
+
+.quantity-control input:focus {
+    border: none;
+    box-shadow: none;
+}
+
+/* Khusus Counter Stok di Form Edit Obat */
+form>.quantity-control {
+    width: fit-content;
+    margin-bottom: 18px;
+}
+
+form>.quantity-control input {
+    width: 60px;
+}
