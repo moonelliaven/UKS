@@ -1,0 +1,125 @@
+:root {
+    --text-color: #212327;
+    --sfblack: #303030;
+    --border-color: #e8e9ed;
+    --hover-color: #f5f6fa;
+    --primary-blue: #29407a;
+}
+
+/* TABLE */
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 20px 0;
+
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    overflow: hidden;
+    font-size: 14px;
+}
+
+/* TABLE HEADER */
+
+thead th {
+    padding: 16px 20px;
+
+    background-color: var(--sfblack);
+    color: #fff;
+
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* Rounded top corners */
+
+thead th:first-child {
+    border-top-left-radius: 9px;
+}
+
+thead th:last-child {
+    border-top-right-radius: 9px;
+}
+
+/* TABLE BODY */
+
+tbody td {
+    padding: 15px 20px;
+    color: var(--text-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background-color: var(--hover-color);
+}
+
+tbody:empty::after {
+    content: "No data available";
+    display: block;
+    padding: 25px;
+    color: #999;
+    text-align: center;
+}
+
+/* TOP SECTION */
+
+.top {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+/* PRIMARY BUTTON */
+
+.primary-button {
+    color: white;
+    background-color: var(--primary-blue);
+
+    padding: 9px 20px;
+    border: none;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.primary-button:hover {
+    background-color: #1e3263;
+}
+
+/* ACTION */
+
+.action {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    gap: 12px;
+}
+
+.action i {
+    cursor: pointer;
+    color: var(--text-color);
+    transition: color 0.2s ease;
+}
+
+.action i:hover {
+    color: var(--primary-blue);
+}
